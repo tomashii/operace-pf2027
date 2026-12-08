@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10233b">
+<title>Naše vánoční píseň · Operace PF 2027</title>
+<meta name="description" content="Vánoční píseň RESPECTu s textem – pusťte si klip, zpívejte s námi a sdílejte svůj oblíbený verš.">
+<meta property="og:title" content="Naše vánoční píseň · Operace PF 2027">
+<meta property="og:description" content="Pusťte si vánoční klip RESPECTu s textem a zpívejte s námi.">
+<meta property="og:image" content="assets/pisen/poster.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0d2338;--deep:#081a2c;--blue:#214668;--cream:#fdf5e8;--gold:#eab960;--gold2:#f5cd82;--muted:#9bb6c8;--line:#ffffff1f}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;color:var(--cream);font-family:Montserrat,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--navy);background-image:radial-gradient(at 80% 0%,#214668 0,transparent 40%),radial-gradient(at 10% 60%,#193f49 0,transparent 45%);background-attachment:fixed;-webkit-font-smoothing:antialiased}
+button,a{font:inherit;color:inherit}
+button{cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.top{display:flex;align-items:center;justify-content:space-between;padding:22px clamp(16px,4vw,44px);position:relative;z-index:3}
+.brand{display:flex;gap:10px;align-items:center;text-decoration:none;font-weight:800;letter-spacing:.14em;font-size:14px}
+.brand b{color:var(--gold)}
+.brand i{font-style:normal;color:var(--gold);font-size:18px}
+.chip{border:1px solid #ffffff33;background:#ffffff0d;border-radius:16px;padding:9px 15px;font-size:13px;font-weight:700;text-decoration:none;transition:background .2s}
+.chip:hover{background:#ffffff1f}
+.shell{max-width:1320px;margin:0 auto;padding:8px clamp(14px,4vw,44px) 80px;position:relative;z-index:2}
+.hero{margin:10px 0 26px}
+.kicker{color:var(--gold2);font-size:11px;letter-spacing:.21em;font-weight:800}
+h1{font-size:clamp(36px,5vw,64px);line-height:1.05;letter-spacing:-.04em;margin:14px 0 10px;font-weight:700}
+h1 em{font-style:normal;color:var(--gold2)}
+.lead{color:#d2e2e5;max-width:640px;line-height:1.75;font-size:16px;margin:0}
+.stage{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(300px,1fr);gap:22px;align-items:start}
+.player{position:sticky;top:16px}
+.frame{position:relative;border-radius:22px;overflow:hidden;background:#000;box-shadow:0 30px 90px #0009;border:1px solid #f6e3be26;aspect-ratio:16/9}
+.frame video{width:100%;height:100%;display:block;object-fit:cover;background:#000}
+.bigplay{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(0deg,#071c31aa,transparent 60%);border:0;transition:opacity .3s}
+.bigplay span{width:88px;height:88px;border-radius:50%;background:var(--gold);color:#17293d;display:grid;place-items:center;font-size:30px;box-shadow:0 12px 40px #040e1699;padding-left:6px}
+.bigplay:hover span{background:#ffe0ab;transform:scale(1.05)}
+.playing .bigplay{opacity:0;pointer-events:none}
+.controls{margin-top:14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn{border:1px solid #ffffff2e;background:#ffffff10;border-radius:16px;padding:11px 16px;font-size:13px;font-weight:750;display:inline-flex;gap:8px;align-items:center;text-decoration:none;transition:background .2s,transform .2s}
+.btn:hover{background:#ffffff22;transform:translateY(-1px)}
+.btn.gold{background:var(--gold);color:#17293d;border-color:transparent}
+.btn.gold:hover{background:#ffe0ab}
+.btn[aria-pressed=true]{background:#eab96033;border-color:var(--gold)}
+.now{margin-top:16px;padding:16px 18px;border-radius:18px;background:#ffffff0b;border:1px solid var(--line);min-height:78px}
+.now small{display:block;color:var(--gold2);font-size:10px;letter-spacing:.18em;font-weight:800;margin-bottom:6px}
+.now p{margin:0;font-size:17px;font-weight:650;line-height:1.45}
+.chapters{display:flex;gap:8px;overflow-x:auto;padding:16px 2px 4px;scrollbar-width:thin}
+.chapters button{flex:0 0 auto;border:1px solid #ffffff26;background:#ffffff0a;border-radius:999px;padding:8px 13px;font-size:12px;font-weight:700;color:#d2e2e5;white-space:nowrap}
+.chapters button.on{background:var(--gold);color:#17293d;border-color:transparent}
+.chapters button.chorus:not(.on){color:var(--gold2)}
+.lyrics{background:#fffdf9;color:#17293d;border-radius:22px;box-shadow:0 30px 80px #0007;max-height:calc(100vh - 40px);overflow:auto;position:sticky;top:16px;scroll-behavior:smooth}
+.lyrics header{position:sticky;top:0;background:#fffdf9ee;backdrop-filter:blur(6px);padding:18px 22px 12px;border-bottom:1px solid #e9e2d4;display:flex;justify-content:space-between;align-items:center;z-index:1}
+.lyrics header strong{font-size:15px}
+.lyrics header span{font-size:12px;color:#5b6974;font-variant-numeric:tabular-nums}
+.sec{padding:14px 22px 6px}
+.sec h3{margin:6px 0 8px;font-size:10px;letter-spacing:.18em;color:#a7772a;font-weight:800;text-transform:uppercase}
+.sec h3 b{color:#17293d;letter-spacing:0;text-transform:none;font-size:13px;margin-left:6px}
+.sec.chorus{background:linear-gradient(90deg,#eab9601a,transparent)}
+.ln{display:block;width:100%;text-align:left;border:0;background:none;padding:7px 10px;margin:0 -10px;border-radius:10px;font-size:15px;line-height:1.5;color:#3d4c58;transition:background .2s,color .2s,transform .2s;position:relative}
+.ln:hover{background:#f3ecdf}
+.ln .nm{color:#a7772a;font-weight:700}
+.ln.done{color:#8a959e}
+.ln.on{background:#17293d;color:#fdf5e8;font-weight:650;transform:scale(1.015)}
+.ln.on .nm{color:var(--gold2)}
+.ln.on:after{content:'';position:absolute;left:10px;bottom:4px;height:2px;width:calc((100% - 20px) * var(--p,0));background:var(--gold);border-radius:2px}
+.ln .t{float:right;font-size:11px;color:#a3aab0;font-variant-numeric:tabular-nums;margin-left:8px;opacity:0;transition:opacity .2s}
+.ln:hover .t{opacity:1}
+.foot{text-align:center;color:#c5d3d7;font-size:14px;padding:50px 0 10px}
+.foot span{color:var(--gold2);padding:0 8px}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,30px);background:#fffdf9;color:#17293d;padding:12px 18px;border-radius:14px;font-weight:700;font-size:14px;box-shadow:0 16px 40px #0007;opacity:0;transition:.3s;z-index:10;pointer-events:none}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.keys{color:var(--muted);font-size:12px;margin-top:12px;line-height:1.7}
+.keys kbd{font:inherit;font-weight:700;border:1px solid #ffffff33;border-bottom-width:2px;border-radius:6px;padding:1px 6px;color:#d2e2e5}
+/* karaoke mode */
+.karaoke{position:fixed;inset:0;z-index:20;display:none;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:40px;background:radial-gradient(at 50% 40%,#183a5a,#081a2c 70%)}
+.karaoke.open{display:flex}
+.karaoke .k-sec{color:var(--gold2);font-size:13px;letter-spacing:.24em;font-weight:800;margin-bottom:30px}
+.karaoke .k-prev,.karaoke .k-next{color:#ffffff55;font-size:clamp(18px,2.4vw,30px);font-weight:650;min-height:1.4em;margin:12px 0}
+.karaoke .k-cur{font-size:clamp(28px,4.6vw,62px);font-weight:750;line-height:1.2;letter-spacing:-.02em;max-width:1200px;min-height:1.3em}
+.karaoke .nm{color:var(--gold2)}
+.karaoke .k-bar{width:min(420px,60vw);height:4px;background:#ffffff1c;border-radius:4px;margin:26px auto 0;overflow:hidden}
+.karaoke .k-bar i{display:block;height:100%;width:0;background:var(--gold)}
+.karaoke .k-close{position:absolute;top:20px;right:20px}
+.karaoke .k-ctrl{position:absolute;bottom:28px;display:flex;gap:10px}
+.snow{position:fixed;inset:0;pointer-events:none;z-index:1}
+.stage>*{min-width:0}@media(max-width:980px){.stage{grid-template-columns:minmax(0,1fr)}.player,.lyrics{position:static}.lyrics{max-height:70vh}}
+@media(max-width:560px){.brand{font-size:12px}.chip{font-size:12px;padding:8px 11px}.btn{padding:10px 12px;font-size:12px}.bigplay span{width:68px;height:68px;font-size:24px}.lead{font-size:15px}}
+@media(prefers-reduced-motion:reduce){.snow{display:none}html{scroll-behavior:auto}.lyrics{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<canvas class="snow" id="snow" aria-hidden="true"></canvas>
+<header class="top">
+  <a class="brand" href="/" aria-label="Zpět na vánoční rozcestník"><i>✳</i><span>OPERACE <b>PF 2027</b></span></a>
+  <a class="chip" href="/">← Rozcestník</a>
+</header>
+<main class="shell">
+  <section class="hero">
+    <div class="kicker">🎵 NOVÁ VÁNOČNÍ ZASTÁVKA</div>
+    <h1>Naše vánoční <em>píseň.</em></h1>
+    <p class="lead">Celá pohádka o KARATu, Micce, sněhulákovi i diskotéce u babičky – teď jako písnička s textem. Pusťte si klip, klikněte na libovolný verš a zpívejte s námi.</p>
+  </section>
+  <div class="stage">
+    <div class="player">
+      <div class="frame" id="frame">
+        <video id="v" preload="metadata" playsinline poster="assets/pisen/poster.jpg">
+          <source src="assets/pisen/respect-vanocni-pisen.mp4" type="video/mp4">
+        </video>
+        <button class="bigplay" id="bigplay" aria-label="Přehrát písničku"><span>▶</span></button>
+      </div>
+      <div class="controls">
+        <button class="btn gold" id="toggle">▶ Přehrát</button>
+        <button class="btn" id="karaokeBtn" title="Velký text přes celou obrazovku – ideální na projektor">🎤 Zpívejte s námi</button>
+        <button class="btn" id="loopBtn" aria-pressed="false" title="Po dohrání refrénu se vrátí na jeho začátek">🔁 Refrén dokola</button>
+        <button class="btn" id="shareBtn" title="Zkopíruje odkaz, který se otevře přesně na aktuálním verši">🔗 Sdílet tenhle verš</button>
+        <a class="btn" href="assets/pisen/respect-vanocni-pisen.mp4" download="RESPECT – Vánoční píseň 2026.mp4">⬇ Stáhnout</a>
+      </div>
+      <div class="chapters" id="chapters" aria-label="Části písničky"></div>
+      <div class="now" aria-live="polite"><small id="nowLabel">PŘIPRAVENO</small><p id="nowText">Stiskněte přehrát – text poběží s písničkou.</p></div>
+      <p class="keys"><kbd>Mezerník</kbd> pauza · <kbd>←</kbd>/<kbd>→</kbd> předchozí / další verš · <kbd>K</kbd> karaoke · <kbd>F</kbd> celá obrazovka</p>
+    </div>
+    <aside class="lyrics" id="lyrics" aria-label="Text písně">
+      <header><strong>Text písně</strong><span id="clock">0:00 / 4:52</span></header>
+      <div id="sections"></div>
+    </aside>
+  </div>
+  <p class="foot"><span>❄</span> Krásné Vánoce a šťastný nový rok 2027 přeje celý RESPECT. <span>❄</span></p>
+</main>
+<div class="karaoke" id="karaoke" role="dialog" aria-label="Karaoke režim">
+  <button class="btn k-close" id="kClose">✕ Zavřít</button>
+  <div class="k-sec" id="kSec"></div>
+  <div class="k-prev" id="kPrev"></div>
+  <div class="k-cur" id="kCur"></div>
+  <div class="k-next" id="kNext"></div>
+  <div class="k-bar"><i id="kBar"></i></div>
+  <div class="k-ctrl"><button class="btn" id="kPrevBtn">⏮</button><button class="btn gold" id="kPlay">▶ Přehrát</button><button class="btn" id="kNextBtn">⏭</button></div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const LINES=[{"text": "V KARATu se před svátky zas tlačítka stěhují,", "start": 9.2, "end": 15.069999999999999}, {"text": "kolegové místo dárků nové menu studují.", "start": 15.12, "end": 20.9}, {"text": "„Kam se schovalo Uložit?“ Každý chvíli tápe,", "start": 20.97, "end": 25.41}, {"text": "ani Majkl napoprvé novou změnu nechápe.", "start": 25.46, "end": 30.12}, {"text": "Iris hledá nápovědu, Katka zkouší zadání,", "start": 31.06, "end": 34.290000000000006}, {"text": "Technik už si rovná brýle, pouští se do pátrání.", "start": 34.34, "end": 39.38}, {"text": "Pak se ozve: „Tady dole! Schovali ho pod seznam!“", "start": 39.45, "end": 43.6}, {"text": "Všichni kliknou, oddechnou si: „Příště už to najdu sám.“", "start": 43.65, "end": 48.8}, {"text": "„Kde mám kartu k pojištění?“ Někdo hledá v přihrádce,", "start": 48.99, "end": 52.18}, {"text": "„V eRku přece, v telefonu!“ zazní rada zakrátce.", "start": 52.23, "end": 57.13}, {"text": "Kdyby cestou přišla škoda, pomoc máme po ruce,", "start": 58.2, "end": 61.88}, {"text": "teď už vzhůru za rodinou, konečně jsou Vánoce.", "start": 61.93, "end": 67.0}, {"text": "V RESPECTu jsme celý rok klientům po boku,", "start": 67.07, "end": 71.48}, {"text": "pomáháme s riziky na každém jejich kroku.", "start": 71.53, "end": 76.42}, {"text": "Teď však přejem zdraví, štěstí, splněná přání,", "start": 77.29, "end": 80.99000000000001}, {"text": "ať je víc těch hezkých chvil a míň škod k vyřizování.", "start": 81.04, "end": 85.43}, {"text": "Venku štípe Mráz a zebe, Černá noc už kryje kraj,", "start": 86.51, "end": 91.01}, {"text": "doma čeká teplá deka, něco k snědku, horký čaj.", "start": 91.06, "end": 95.88}, {"text": "Vrabec, který Hnízdil v budce, načepýřil peří,", "start": 96.14, "end": 100.49000000000001}, {"text": "sypem zrní do krmítka, než si dáme večeři.", "start": 100.54, "end": 104.41}, {"text": "Na stole už čeká Kuba, každý by si kousek dal,", "start": 104.46, "end": 109.34}, {"text": "vedle voní Beránek — kdo tu špatnou formu vzal?", "start": 109.39, "end": 114.22}, {"text": "Kyselý je salát? Trochu. „Přidej ještě smetanu!“", "start": 114.48, "end": 118.68}, {"text": "„Hlavně už nic neujídej, nebo nic nedostanu!“", "start": 118.73, "end": 123.14}, {"text": "Jeden Fousek zpod ubrusu prozrazuje její skrýš,", "start": 123.21, "end": 127.86}, {"text": "Ryba voní na podnose, Micka už je zase blíž.", "start": 127.91, "end": 132.56}, {"text": "Hodná ruka v pravou chvíli podstrčí jí mističku,", "start": 132.87, "end": 137.03}, {"text": "kapr zůstal pro rodinu, něco zbylo pro kočičku.", "start": 137.08, "end": 141.72}, {"text": "Malý Klouček ještě venku sněhuláka staví,", "start": 142.05, "end": 145.81}, {"text": "mrkev místo nosu dát, ho ze všeho nejvíc baví.", "start": 145.86, "end": 150.43}, {"text": "Jenže Kopačka mu sklouzne, už se válí v závěji,", "start": 150.51, "end": 155.47}, {"text": "vstává celý od sněhu, ostatní se zasmějí.", "start": 155.52, "end": 160.44}, {"text": "Zelený strom v koutě září, ozdoby se třpytí,", "start": 162.31, "end": 166.36999999999998}, {"text": "Slámová je hvězda, která na vrcholku svítí.", "start": 166.42, "end": 171.02}, {"text": "Další dárek Přibyl pod něj, mašle se mu leskne,", "start": 171.23, "end": 176.03}, {"text": "Dvouletá k němu běží, radostí si tleskne.", "start": 176.08, "end": 180.72}, {"text": "Z rádia už místo koled zase hraje Pop,", "start": 181.01, "end": 184.73}, {"text": "někdo zpívá, někdo tančí, až se třese strop.", "start": 184.78, "end": 189.72}, {"text": "Babička se směje z křesla: „Ztište aspoň maličko,", "start": 189.79, "end": 194.07}, {"text": "nebo tím svým poskakováním shodíte nám jmelíčko!“", "start": 194.12, "end": 198.5}, {"text": "V RESPECTu jsme celý rok klientům po boku,", "start": 201.57, "end": 205.6}, {"text": "pomáháme s riziky na každém jejich kroku.", "start": 205.65, "end": 210.16}, {"text": "Teď však přejem zdraví, štěstí, splněná přání,", "start": 210.35, "end": 214.45999999999998}, {"text": "ať je víc těch hezkých chvil a míň škod k vyřizování.", "start": 214.51, "end": 219.16}, {"text": "Veselá je celá parta, nikdo nikam nespěchá,", "start": 219.28, "end": 223.19}, {"text": "telefon dnes leží stranou, každý si ho rád nechá.", "start": 223.24, "end": 227.94}, {"text": "Svoboda je nemít budík, nemuset hned ráno vstát,", "start": 228.2, "end": 232.33999999999997}, {"text": "otočit se na druhý bok, ještě chvíli klidně spát.", "start": 232.39, "end": 237.2}, {"text": "Srdečná jsou všechna přání, co si dneska posíláme,", "start": 237.25, "end": 241.39999999999998}, {"text": "největší je stejně radost, že tu jeden druhého máme.", "start": 241.45, "end": 246.08}, {"text": "Pokorná je naše prosba: ať jsme zdraví celý rok,", "start": 246.4, "end": 250.44}, {"text": "ať nás štěstí doprovází na každičký další krok.", "start": 250.49, "end": 255.1}, {"text": "V RESPECTu jsme celý rok klientům po boku,", "start": 258.04, "end": 260.51}, {"text": "pomáháme s riziky na každém jejich kroku.", "start": 260.56, "end": 266.36}, {"text": "Do nového roku přejme zdraví, štěstí, splněná přání,", "start": 266.63, "end": 270.68}, {"text": "ať je víc těch hezkých chvil a míň škod k vyřizování.", "start": 270.73, "end": 276.8}, {"text": "Krásné Vánoce!", "start": 277.55, "end": 279.56}, {"text": "Krásné Vánoce!", "start": 279.85, "end": 281.84}, {"text": "Krásné Vánoce!", "start": 284.84, "end": 287.3}];
+const SECTIONS=[{"kind": "verse", "label": "Sloka 1", "title": "KARAT stěhuje tlačítka", "short": "1 · KARAT stěhuje tlačítka", "lines": [0, 1, 2, 3]}, {"kind": "verse", "label": "Sloka 2", "title": "Iris, Katka a Technik", "short": "2 · Iris, Katka a Technik", "lines": [4, 5, 6, 7]}, {"kind": "verse", "label": "Sloka 3", "title": "eRko na cestu domů", "short": "3 · eRko na cestu domů", "lines": [8, 9, 10, 11]}, {"kind": "chorus", "label": "Refrén", "title": null, "short": "Refrén 1", "lines": [12, 13, 14, 15]}, {"kind": "verse", "label": "Sloka 4", "title": "Mráz, noc a Hnízdil", "short": "4 · Mráz, noc a Hnízdil", "lines": [16, 17, 18, 19]}, {"kind": "verse", "label": "Sloka 5", "title": "Štědrovečerní večeře", "short": "5 · Štědrovečerní večeře", "lines": [20, 21, 22, 23]}, {"kind": "verse", "label": "Sloka 6", "title": "Micka a kapr", "short": "6 · Micka a kapr", "lines": [24, 25, 26, 27]}, {"kind": "verse", "label": "Sloka 7", "title": "Sněhulák a Kopačka", "short": "7 · Sněhulák a Kopačka", "lines": [28, 29, 30, 31]}, {"kind": "verse", "label": "Sloka 8", "title": "Stromeček a dárky", "short": "8 · Stromeček a dárky", "lines": [32, 33, 34, 35]}, {"kind": "verse", "label": "Sloka 9", "title": "Vánoční diskotéka", "short": "9 · Vánoční diskotéka", "lines": [36, 37, 38, 39]}, {"kind": "chorus", "label": "Refrén", "title": null, "short": "Refrén 2", "lines": [40, 41, 42, 43]}, {"kind": "verse", "label": "Sloka 10", "title": "Veselá a Svoboda", "short": "10 · Veselá a Svoboda", "lines": [44, 45, 46, 47]}, {"kind": "verse", "label": "Sloka 11", "title": "Srdečná přání", "short": "11 · Srdečná přání", "lines": [48, 49, 50, 51]}, {"kind": "chorus", "label": "Refrén", "title": null, "short": "Refrén 3", "lines": [52, 53, 54, 55]}, {"kind": "outro", "label": "Finále", "title": "Krásné Vánoce", "short": "Finále", "lines": [56, 57, 58]}];
+const NAMES=new Set(["Beránek", "Dvouletá", "Fousek", "Hnízdil", "Hodná", "Iris", "KARATu", "Katka", "Klouček", "Kopačka", "Kuba", "Kyselý", "Majkl", "Micka", "Mráz", "Pokorná", "Pop", "Přibyl", "RESPECTu", "Ryba", "Slámová", "Srdečná", "Svoboda", "Technik", "Veselá", "Zelený", "eRku", "Černá"]);
+const $=id=>document.getElementById(id), v=$('v');
+const fmt=s=>{s=Math.max(0,Math.floor(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const markup=t=>t.split(' ').map(w=>{const core=w.replace(/[,.?!:;„“—]/g,'');return NAMES.has(core)?'<span class="nm">'+esc(w)+'</span>':esc(w)}).join(' ');
+// build lyrics + chapters
+const secEl=$('sections'), chEl=$('chapters'); const lineBtns=[], chapBtns=[];
+SECTIONS.forEach((s,si)=>{
+  const d=document.createElement('section');d.className='sec'+(s.kind==='chorus'?' chorus':'');
+  d.innerHTML='<h3>'+esc(s.label)+(s.title?'<b>'+esc(s.title)+'</b>':'')+'</h3>';
+  s.lines.forEach(i=>{const l=LINES[i];const b=document.createElement('button');b.className='ln';b.innerHTML='<span class="t">'+fmt(l.start)+'</span>'+markup(l.text);b.onclick=()=>seekLine(i,true);d.appendChild(b);lineBtns[i]=b});
+  secEl.appendChild(d);
+  const c=document.createElement('button');c.textContent=s.short;c.className=s.kind==='chorus'?'chorus':'';c.onclick=()=>seekLine(s.lines[0],true);chEl.appendChild(c);chapBtns[si]=c;
+});
+function idxAt(t){let i=-1;for(let k=0;k<LINES.length;k++){if(LINES[k].start-0.15<=t)i=k;else break}return i}
+function secOf(i){return SECTIONS.findIndex(s=>s.lines.includes(i))}
+function seekLine(i,play){i=Math.max(0,Math.min(LINES.length-1,i));v.currentTime=Math.max(0,LINES[i].start-0.35);if(play)v.play();update(true)}
+let last=-2, loopSec=-1, userScrolled=0;
+$('lyrics').addEventListener('wheel',()=>userScrolled=Date.now(),{passive:true});
+$('lyrics').addEventListener('touchmove',()=>userScrolled=Date.now(),{passive:true});
+function update(force){
+  const t=v.currentTime, i=idxAt(t); $('clock').textContent=fmt(t)+' / '+fmt(v.duration||292);
+  const l=LINES[i]; const p=l?Math.max(0,Math.min(1,(t-l.start)/Math.max(.5,l.end-l.start))):0;
+  if(l)lineBtns[i].style.setProperty('--p',t<=l.end+.2?p:1);
+  $('kBar').style.width=(l&&t<=l.end+.2?p*100:0)+'%';
+  if(i===last&&!force)return; last=i;
+  lineBtns.forEach((b,k)=>{b.classList.toggle('on',k===i);b.classList.toggle('done',k<i)});
+  const si=i>=0?secOf(i):-1; chapBtns.forEach((c,k)=>c.classList.toggle('on',k===si));
+  if(si>=0)chapBtns[si].scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'});
+  if(i>=0&&Date.now()-userScrolled>4000){const box=$('lyrics'),b=lineBtns[i];box.scrollTop=b.offsetTop-box.clientHeight*0.38}
+  if(i<0){$('nowLabel').textContent=t<1?'PŘIPRAVENO':'ÚVOD';$('nowText').textContent=t<1?'Stiskněte přehrát – text poběží s písničkou.':'Už to začíná… 🎄'}
+  else{const s=SECTIONS[si];$('nowLabel').textContent=s.label+(s.title?' · '+s.title.toUpperCase():'');$('nowText').innerHTML=markup(l.text)}
+  // karaoke
+  $('kSec').textContent=si>=0?(SECTIONS[si].label+(SECTIONS[si].title?' · '+SECTIONS[si].title:'')).toUpperCase():'NAŠE VÁNOČNÍ PÍSEŇ';
+  $('kPrev').innerHTML=i>0?markup(LINES[i-1].text):'';
+  $('kCur').innerHTML=i>=0?markup(l.text):'🎄 Připravte se…';
+  $('kNext').innerHTML=i+1<LINES.length?markup(LINES[i+1].text):'Krásné Vánoce! ✨';
+}
+function tick(){ if(loopSec>=0){const s=SECTIONS[loopSec];const end=LINES[s.lines[s.lines.length-1]].end+0.6;if(v.currentTime>end){v.currentTime=Math.max(0,LINES[s.lines[0]].start-0.4)}} update(false); if(!v.paused)requestAnimationFrame(tick)}
+const setPlayUI=()=>{const pl=!v.paused;$('frame').classList.toggle('playing',pl);$('toggle').textContent=pl?'❚❚ Pauza':'▶ Přehrát';$('kPlay').textContent=pl?'❚❚ Pauza':'▶ Přehrát'};
+v.addEventListener('play',()=>{setPlayUI();requestAnimationFrame(tick)});
+v.addEventListener('pause',setPlayUI);v.addEventListener('seeked',()=>update(true));v.addEventListener('loadedmetadata',()=>update(true));
+v.addEventListener('ended',()=>{setPlayUI();toast('Krásné Vánoce! 🎄 Pustit znovu?')});
+const toggle=()=>v.paused?v.play():v.pause();
+$('toggle').onclick=toggle;$('bigplay').onclick=toggle;v.onclick=toggle;$('kPlay').onclick=toggle;
+$('kPrevBtn').onclick=()=>seekLine(Math.max(0,idxAt(v.currentTime)-1),true);
+$('kNextBtn').onclick=()=>seekLine(idxAt(v.currentTime)+1,true);
+// loop chorus: loops the chorus currently playing, or the next one
+$('loopBtn').onclick=()=>{
+  if(loopSec>=0){loopSec=-1;$('loopBtn').setAttribute('aria-pressed','false');toast('Refrén už se neopakuje.');return}
+  const i=Math.max(0,idxAt(v.currentTime));let si=secOf(i);
+  if(SECTIONS[si].kind!=='chorus'){si=SECTIONS.findIndex((s,k)=>k>si&&s.kind==='chorus');if(si<0)si=SECTIONS.findIndex(s=>s.kind==='chorus');seekLine(SECTIONS[si].lines[0],true)}
+  loopSec=si;$('loopBtn').setAttribute('aria-pressed','true');toast('Refrén poběží dokola – ideální na nacvičení 🎶');
+};
+// share current moment
+$('shareBtn').onclick=async()=>{
+  const i=Math.max(0,idxAt(v.currentTime));const url=location.origin+location.pathname+'#t='+Math.floor(LINES[i].start);
+  const text='„'+LINES[i].text+'“ 🎄';
+  try{ if(navigator.share&&matchMedia('(pointer:coarse)').matches){await navigator.share({title:'Naše vánoční píseň',text,url});return}
+    await navigator.clipboard.writeText(text+'\n'+url);toast('Odkaz na verš je zkopírovaný ✨')}catch(e){prompt('Zkopírujte odkaz:',url)}
+};
+// karaoke mode
+const openK=()=>{$('karaoke').classList.add('open');update(true);document.documentElement.requestFullscreen?.().catch(()=>{})};
+const closeK=()=>{$('karaoke').classList.remove('open');if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})};
+$('karaokeBtn').onclick=openK;$('kClose').onclick=closeK;
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement)$('karaoke').classList.remove('open')});
+document.addEventListener('keydown',e=>{
+  if(e.target.closest('input,textarea'))return;
+  if(e.code==='Space'){e.preventDefault();toggle()}
+  else if(e.key==='ArrowRight'){e.preventDefault();seekLine(idxAt(v.currentTime)+1,!v.paused)}
+  else if(e.key==='ArrowLeft'){e.preventDefault();const i=idxAt(v.currentTime);seekLine(v.currentTime-LINES[Math.max(i,0)].start>1.5?i:i-1,!v.paused)}
+  else if(e.key==='k'||e.key==='K'){$('karaoke').classList.contains('open')?closeK():openK()}
+  else if(e.key==='f'||e.key==='F'){$('frame').requestFullscreen?.()}
+  else if(e.key==='Escape')closeK();
+});
+// deep link #t=123
+const m=location.hash.match(/t=(\d+(?:\.\d+)?)/);
+if(m){v.addEventListener('loadedmetadata',()=>{v.currentTime=+m[1];update(true);toast('Otevřeno přesně na sdíleném verši – stačí zmáčknout přehrát ▶')},{once:true})}
+let tt;function toast(s){const e=$('toast');e.textContent=s;e.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('show'),2600)}
+update(true);
+// gentle snow
+(()=>{const c=$('snow'),x=c.getContext('2d');let w,h,f=[];const rs=()=>{w=c.width=innerWidth;h=c.height=innerHeight;f=Array.from({length:Math.min(90,w/14)},()=>({x:Math.random()*w,y:Math.random()*h,r:Math.random()*2.2+.6,s:Math.random()*.6+.25,o:Math.random()*6}))};rs();addEventListener('resize',rs);
+const loop=t=>{x.clearRect(0,0,w,h);x.fillStyle='rgba(255,255,255,.75)';for(const p of f){p.y+=p.s;p.x+=Math.sin(t/1500+p.o)*.3;if(p.y>h){p.y=-5;p.x=Math.random()*w}x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fill()}requestAnimationFrame(loop)};requestAnimationFrame(loop)})();
+</script>
+</body>
+</html>
