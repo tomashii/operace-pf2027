@@ -227,5 +227,11 @@ update(true);
 (()=>{const c=$('snow'),x=c.getContext('2d');let w,h,f=[];const rs=()=>{w=c.width=innerWidth;h=c.height=innerHeight;f=Array.from({length:Math.min(90,w/14)},()=>({x:Math.random()*w,y:Math.random()*h,r:Math.random()*2.2+.6,s:Math.random()*.6+.25,o:Math.random()*6}))};rs();addEventListener('resize',rs);
 const loop=t=>{x.clearRect(0,0,w,h);x.fillStyle='rgba(255,255,255,.75)';for(const p of f){p.y+=p.s;p.x+=Math.sin(t/1500+p.o)*.3;if(p.y>h){p.y=-5;p.x=Math.random()*w}x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fill()}requestAnimationFrame(loop)};requestAnimationFrame(loop)})();
 </script>
+
+<script>
+  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+</script>
+<script defer src="/_vercel/insights/script.js"></script>
+
 </body>
 </html>
